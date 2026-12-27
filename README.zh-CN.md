@@ -173,7 +173,12 @@ LOCAVATAR_PYTHON="$PWD/.venv/bin/python" apps/web/run-loxi-demo.sh --host 127.0.
 
 ## 桌面应用
 
-**LocAvatar 桌面应用**现已提供 **Windows NVIDIA（CUDA 12.8 · [`v1.0.1`](https://github.com/locraftapp/locavatar/releases/tag/v1.0.1)，原生支持 RTX 50 Blackwell 与实时流式换衣推流）**、**Windows AMD（ROCm/HIP · [`v1.0.0`](https://github.com/locraftapp/locavatar/releases/tag/v1.0.0)）** 与 **macOS Apple Silicon（Swift MLX · [`v1.0.0`](https://github.com/locraftapp/locavatar/releases/tag/v1.0.0)）** 三平台**零 Python 原生安装包**：
+> [!IMPORTANT]
+> **下载前请按硬件选择对应版本（避免下载数 GB 后运行失败）：**
+> - **Windows · NVIDIA（RTX 30 / 40 / 50）** → 请下载 **[Release `v1.0.1`](https://github.com/locraftapp/locavatar/releases/tag/v1.0.1)**（**CUDA 12.8**，需官方驱动 **570+**，已修复 RTX 50 Blackwell `sm_120a` 问题并新增实时流式换衣推流）；**请勿**下载旧版 `v1.0.0`（`cu124`）Windows NVIDIA 包。
+> - **Windows · AMD（RDNA 3 / 3.5）与 macOS · Apple Silicon** → 请下载 **[Release `v1.0.0`](https://github.com/locraftapp/locavatar/releases/tag/v1.0.0)**。
+
+**LocAvatar 桌面应用**面向三大桌面平台提供**零 Python 原生安装包**：
 
 | 版本 | 平台与硬件支持 | 安装包与体积 | 最新下载地址 |
 | --- | --- | --- | --- |

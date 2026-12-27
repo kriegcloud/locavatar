@@ -173,7 +173,12 @@ Open [Live Swap · Loxi-Edit](http://127.0.0.1:8894/?mode=swap), upload the driv
 
 ## Desktop App
 
-**LocAvatar Desktop App** ships **zero-Python native installers** for **Windows NVIDIA (CUDA 12.8 · [`v1.0.1`](https://github.com/locraftapp/locavatar/releases/tag/v1.0.1) with native RTX 50 Blackwell & Live Try-On Streaming)**, **Windows AMD (ROCm/HIP · [`v1.0.0`](https://github.com/locraftapp/locavatar/releases/tag/v1.0.0))**, and **macOS Apple Silicon (Swift MLX · [`v1.0.0`](https://github.com/locraftapp/locavatar/releases/tag/v1.0.0))**:
+> [!IMPORTANT]
+> **Choose the right release before downloading:**
+> - **Windows · NVIDIA (RTX 30 / 40 / 50)** → Download **[Release `v1.0.1`](https://github.com/locraftapp/locavatar/releases/tag/v1.0.1)** (**CUDA 12.8**, requires NVIDIA Driver **570+**, native RTX 50 Blackwell `sm_120a` fix + Live Try-On Streaming). Do **not** use the legacy `v1.0.0` (`cu124`) Windows NVIDIA build.
+> - **Windows · AMD (RDNA 3 / 3.5) & macOS · Apple Silicon** → Download **[Release `v1.0.0`](https://github.com/locraftapp/locavatar/releases/tag/v1.0.0)**.
+
+**LocAvatar Desktop App** ships **zero-Python native installers** across all three desktop platforms:
 
 | Edition | Platform & Hardware | Package & Size | Latest Download |
 | --- | --- | --- | --- |
