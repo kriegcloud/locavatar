@@ -1,8 +1,8 @@
-# LocAvatar NVIDIA `v1.0.0`：Windows 安装与构建说明
+# LocAvatar NVIDIA `v1.0.1`：Windows 安装与构建说明
 
-正式版 `v1.0.0`：面向 **Windows 10/11 (x64)** 与 **NVIDIA CUDA 显卡（Ampere `sm_80`/`sm_86`、Ada `sm_89` + `compute_89` PTX 前向兼容 Hopper `sm_90` / Blackwell `sm_120`）**，全链路 **零 Python、零 CUDA Toolkit、零 FFmpeg 外部依赖**，内置全部 4 套原生 C++/CUDA 引擎（**Vidu S3**、**SenseNova-Realita H3**、**WearAct-480p**、**Loxi-Edit**）、**NanoVSR 2×/4×**、**`nv_gpu_probe.exe` 启动硬件检测** 以及 **Higgsfield 内置示例预设**。
+正式版 `v1.0.1`（`cu128`）：面向 **Windows 10/11 (x64)** 与 **NVIDIA CUDA 显卡（原生支持 Ampere `sm_80`/`sm_86`、Ada `sm_89`、Hopper `sm_90`、Blackwell `sm_120a` + `compute_120` PTX）**，修复 RTX 50 系列 `no kernel image` 与 WearAct cuDNN 9.1 问题（[Issue #4](https://github.com/locraftapp/locavatar/issues/4)），并新增 WearAct 常驻实时流式换衣（`--live-worker` + OBS Clean Feed）。全链路 **零 Python、零 CUDA Toolkit、零 FFmpeg 外部依赖**，内置全部 4 套原生 C++/CUDA 引擎（**Vidu S3**、**SenseNova-Realita H3**、**WearAct-480p**、**Loxi-Edit**）、**NanoVSR 2×/4×**、**`nv_gpu_probe.exe` 启动硬件检测** 以及 **Higgsfield 内置示例预设**。
 
-- **显卡与驱动**：需要 NVIDIA 官方 Game Ready / Studio 驱动 **550+**（CUDA 12.4+，RTX 50 系列推荐 570+）；**推荐 RTX 4090 / 5090（16–32 GB 显存）**。应用启动时自动探测显卡型号、算力架构、显存与驱动版本，并在低显存（< 16 GB）、Ampere 缺少硬件 FP8、缺失运行库或非 NVIDIA / 旧架构显卡上给出分级警示。
+- **显卡与驱动**：需要 NVIDIA 官方 Game Ready / Studio 驱动 **570+**（CUDA 12.8+）；**推荐 RTX 4090 / 5090（16–32 GB 显存）**。应用启动时自动探测显卡型号、算力架构、显存与驱动版本，并在低显存（< 16 GB）、Ampere 缺少硬件 FP8、缺失 `cu128` 运行库或非 NVIDIA / 旧架构显卡上给出分级警示。
 - **零系统侵入**：NSIS 安装器内置 Microsoft WebView2 Evergreen 离线安装程序与 VC++ x64 运行库，默认安装至 `%LOCALAPPDATA%\LocAvatar NVIDIA`，不修改系统 `PATH`，不随包分发 NVIDIA 驱动。
 - **未签名直发包**：主安装器为未签名构建；下载后请核对发布的 SHA-256 校验值，若弹出 Windows SmartScreen 提示，点击「更多信息 → 仍要运行」即可。
 
@@ -10,28 +10,29 @@
 
 ## 安装与首次启动
 
-从 [GitHub Release `v1.0.0`](https://github.com/locraftapp/locavatar/releases/tag/v1.0.0) 下载以下文件并放入同一目录：
+从 [GitHub Release `v1.0.1`](https://github.com/locraftapp/locavatar/releases/tag/v1.0.1) 下载以下 5 个文件并放入同一目录（为满足 GitHub 单文件 2 GiB 限制，`cu128` 配套运行库拆分为 `-cuda.zip` 与 `-torch.zip`）：
 
-1. `LocAvatar NVIDIA_1.0.0_x64-setup.exe`（NSIS 安装器，内置应用、4 大原生引擎、静态 `ffmpeg`/`ffprobe`、VC++ 运行库、WebView2 离线包与 Higgsfield 示例预设）
-2. `LocAvatar-NVIDIA-Runtime-v1.0.0-cu124.zip`（配套的 CUDA 12.4 / cuDNN 9 / LibTorch 2.5.1+cu124 零 Python 运行库）
-3. `Install-LocAvatar-NVIDIA.ps1` 与 `Install-LocAvatar-NVIDIA-Runtime.ps1`（位于本仓库 `scripts/` 目录，或随 Release 下载）
+1. `LocAvatar.NVIDIA_1.0.1_x64-setup.exe`（`414.3 MiB`，NSIS 安装器，内置应用、4 大原生引擎、静态 `ffmpeg`/`ffprobe`、VC++ 运行库、WebView2 离线包与 Higgsfield 示例预设）
+2. `LocAvatar-NVIDIA-Runtime-v1.0.1-cu128-cuda.zip`（`1,836.8 MiB`，CUDA 12.8.1 / cuDNN 9.10.2.21 零 Python 运行库）
+3. `LocAvatar-NVIDIA-Runtime-v1.0.1-cu128-torch.zip`（`892.2 MiB`，LibTorch 2.7.1+cu128 零 Python 运行库）
+4. `Install-LocAvatar-NVIDIA.ps1` 与 `Install-LocAvatar-NVIDIA-Runtime.ps1`（随 Release 一同提供）
 
 ### 方式一：一键校验安装（推荐）
 
 ```powershell
 .\Install-LocAvatar-NVIDIA.ps1 `
-  -InstallerSha256 '<LocAvatar NVIDIA_1.0.0_x64-setup.exe 的 SHA-256>' `
-  -RuntimeSha256 '<LocAvatar-NVIDIA-Runtime-v1.0.0-cu124.zip 的 SHA-256>'
+  -InstallerSha256 'A761765025F791E4E3826B33B48B969E150E9AA1E3E6F838678DF2E9A79D563F' `
+  -CudaRuntimeSha256 'AEEF5057993C5FA37B8603DF4E790EC6A44765526BD0F3A695FC018CA7C10CE1' `
+  -TorchRuntimeSha256 '9A12CDB1765D2B2B2B866A393592009007F32D49FB5979E62B7E43EFC1F2B630'
 ```
 
 ### 方式二：双击安装主程序 + 展开运行库
 
-1. 双击运行 `LocAvatar NVIDIA_1.0.0_x64-setup.exe`（安装完成后先不启动应用），默认安装至 `%LOCALAPPDATA%\LocAvatar NVIDIA`。
-2. 在同一目录执行运行库安装脚本（若自定义了安装路径，请传入 `-InstallDirectory`）：
+1. 双击运行 `LocAvatar.NVIDIA_1.0.1_x64-setup.exe`（安装完成后先不启动应用），默认安装至 `%LOCALAPPDATA%\LocAvatar NVIDIA`。
+2. 在同一目录执行运行库安装脚本，自动展开 `-cuda.zip` 与 `-torch.zip`（若自定义了安装路径，请传入 `-InstallDirectory`）：
 
 ```powershell
 .\Install-LocAvatar-NVIDIA-Runtime.ps1 `
-  -ArchiveSha256 '<LocAvatar-NVIDIA-Runtime-v1.0.0-cu124.zip 的 SHA-256>' `
   -InstallDirectory "$env:LOCALAPPDATA\LocAvatar NVIDIA"
 ```
 
@@ -53,15 +54,16 @@
 
 ---
 
-## 从源码构建 `v1.0.0` 安装包
+## 从源码构建 `v1.0.1` 安装包
 
 ```powershell
-# 一键编译多架构原生 CUDA 引擎（sm_80;sm_86;sm_89 + compute_89 PTX）、前端并打包 NSIS 安装器与配套运行库 ZIP
+# 一键编译多架构原生 CUDA 12.8 引擎（sm_80;sm_86;sm_89;sm_90;sm_120a + compute_120 PTX）、前端并打包 NSIS 安装器与双分卷运行库 ZIP
 .\scripts\build-windows-nvidia-desktop.ps1 -BundleNsis
 ```
 
 产出位于 `apps\desktop\src-tauri\target\release\bundle\nsis\`：
-- `LocAvatar NVIDIA_1.0.0_x64-setup.exe`（+ `.sha256`）
-- `LocAvatar-NVIDIA-Runtime-v1.0.0-cu124.zip`（+ `.sha256`）
+- `LocAvatar.NVIDIA_1.0.1_x64-setup.exe`（+ `.sha256`）
+- `LocAvatar-NVIDIA-Runtime-v1.0.1-cu128-cuda.zip`（+ `.sha256`）
+- `LocAvatar-NVIDIA-Runtime-v1.0.1-cu128-torch.zip`（+ `.sha256`）
 
 详细打包规范与零依赖验收清单请参阅 [AGENTS.md](../AGENTS.md)。
